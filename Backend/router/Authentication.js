@@ -166,6 +166,7 @@ router.get("/user-auth", (req, res) => {
       message: "your are not authenticated..."
     })
   }
+  console.log("user",req.user);
   return res.status(200).json({
     success: true,
     user: {
@@ -190,15 +191,23 @@ router.post("/login",async(req,res)=>{
         success: false,
         message: "Wrong password...",
       });
-  await new Promise((resolve,reject)=>{
-    req.logIn(user,(err)=>{
-      if(err)return reject(err);
-      resolve();
+  // await new Promise((resolve,reject)=>{
+  //   req.logIn(user,(err)=>{
+  //     if(err)return reject(err);
+  //     resolve();
+  //   })
+  // })
+  req.logIn(user,(err)=>{
+    if(err)return next(err);
+    req.session.save((err)=>{
+      if(err)return next(err);
+      console.log("Login session ID:", req.sessionID);
+      console.log("Passport session:", req.session.passport);
+      return res.status(200).json({
+        success: true,
+        message: `Welcome Back ${req.user.username}`
+      })
     })
-  })
-  return res.status(200).json({
-    success: true,
-    message: `Welcome Back ${req.user.username}`
   })
 })
 

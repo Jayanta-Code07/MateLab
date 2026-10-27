@@ -5,19 +5,17 @@ import Button from "@mui/material/Button";
 import "../HomeStyle/LogginButton.css"
 import LogginForm from "./LogginForm";
 import { useState } from "react";
+import { handleLogInButton } from "../Hooks/AuthHandler";
 
 export default function LogginButton(){
     const [logginFormOpen, setLogginFormOpen]=useState(false);
-    const handleLogInButton=()=>{
-        setLogginFormOpen(true);
-    }
     return (
         <Box sx={{
             display: "flex",
             justifyContent: "center",
             padding: "5px"
         }} >
-            <Button variant="contained" className="loggin-btn" onClick={handleLogInButton} >Log In</Button>
+            <Button variant="contained" className="loggin-btn" onClick={()=>handleLogInButton(setLogginFormOpen)} >Log In</Button>
             <LogginForm logginFormOpen={logginFormOpen} setLogginFormOpen={setLogginFormOpen} />
         </Box>
     )

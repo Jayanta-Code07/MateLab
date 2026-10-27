@@ -7,6 +7,10 @@ import Typography from "@mui/material/Typography";
 
 import "../ChessBoardStyle/BoardPage.css";
 import Divider from "@mui/material/Divider";
+import { useParams } from "react-router-dom";
+import { useEffect } from "react";
+import defaultPic from "../assets/DefaultAssets/defaultUserProfilePic.avif"
+import { Dialog } from "@mui/material";
 
 
 export default function BoardPage({ AppInfo }) {
@@ -14,15 +18,25 @@ export default function BoardPage({ AppInfo }) {
     const Rank = [8, 7, 6, 5, 4, 3, 2, 1];
     const File = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
+    const { id }=useParams();
+    useEffect(()=>{
+        if(!AppInfo.socket.current)return;
+        console.log("error");
+        AppInfo.socket.current.emit("game-status-queue",{
+            matchId: id,
+            currBoardState: AppInfo.currBoardState,
+        })
+    },[AppInfo.socket.current])
 
 
     return (
+        <>
         <Box className="Board-page-container" >
             <Navbar />
             <Box className="Playground-Body">
                 <Box className="Player-Stats animate__animated animate__slideInLeft" >
                     <Box className="Opponent-Box">
-                        <img src="https://img.magnific.com/free-vector/user-circles-set_78370-4704.jpg?semt=ais_hybrid&w=740&q=80" alt="" className="Profile-img" />
+                        <img src={defaultPic} alt="" className="Profile-img" />
                         <Box>
                             <Typography>You</Typography>
                             <Typography>White</Typography>
@@ -37,7 +51,7 @@ export default function BoardPage({ AppInfo }) {
                         </Box>
                     </Box>
                     <Box className="Opponent-Box">
-                        <img src="https://img.magnific.com/free-vector/user-circles-set_78370-4704.jpg?semt=ais_hybrid&w=740&q=80" alt="" className="Profile-img" />
+                        <img src={defaultPic} alt="" className="Profile-img" />
                         <Box>
                             <Typography>You</Typography>
                             <Typography>White</Typography>
@@ -85,5 +99,7 @@ export default function BoardPage({ AppInfo }) {
                 </Box>
             </Box>
         </Box>
+        <Dialog open={AppInfo.blockApp} />
+        </>
     )
 }

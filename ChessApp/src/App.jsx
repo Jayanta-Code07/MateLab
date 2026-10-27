@@ -9,6 +9,7 @@ import { useRef } from 'react'
 import { useEffect } from 'react'
 import { useState } from 'react'
 import "animate.css"
+import { useAuth } from './context/AuthContext'
 
 function App() {
 
@@ -16,6 +17,9 @@ function App() {
   let [ attackDetails, setAttackDetails ]=useState(null);
   let [mate, setMate]=useState([]);
   let [moveValidate, setMoveValidate]=useState([]);
+  const [currBoardState, setCurrBoardState]=useState([]);
+  const [blockApp, setBlockApp]=useState(false);
+  const {loading}=useAuth();
 
   const AppInfo={
     socket,
@@ -23,7 +27,16 @@ function App() {
     setAttackDetails,
     mate,
     moveValidate,
+    currBoardState,
+    setCurrBoardState,
+    blockApp,
+    setBlockApp,
   }
+
+  useEffect(()=>{
+    if(loading)setBlockApp(true);
+    else setBlockApp(false);
+  },[loading]);
 
 
   useEffect(()=>{
@@ -43,12 +56,17 @@ function App() {
       setMoveValidate(isValid);
     })
 
+    // socket.current.on("set-board-representation",({prevBoardState, moveCount})=>{
+    //   console.log(prevBoardState);
+    //   setCurrBoardState(prevBoardState);
+    // })
+
   },[])
 
   return (
     <>
     <Routes>
-      <Route path='/' element={ <HomePage /> } />
+      <Route path='/' element={ <HomePage AppInfo={AppInfo} /> } />
       <Route path='/:id/play' element={ <BoardPage AppInfo={AppInfo} /> } />
     </Routes>
     </>

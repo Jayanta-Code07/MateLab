@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import express from "express";
 import { Server } from "socket.io";
 import { chessMoveHandler } from "./socket/chessMoveHandler.js";
+import { matchRoomHandler } from "./socket/matchRoomHandler.js";
 import authRoute from "./router/Authentication.js"
 import cors from "cors";
 import pool from "./db.js";
@@ -19,7 +20,8 @@ const port = 8080
 
 const io = new Server(server, {
   cors: {
-    origin: "*"
+    origin: "http://localhost:5173",
+    credentials: true
   }
 })
 
@@ -45,7 +47,9 @@ const sessionOptions = {
   },
 };
 
-app.use(session(sessionOptions));
+const sessionMiddleware=session(sessionOptions);
+
+app.use(sessionMiddleware);
 app.use(passport.initialize());
 app.use(passport.session());
 passport.use(
@@ -91,8 +95,20 @@ passport.deserializeUser(async (userId, done) => {
   }
 });
 
+io.engine.use(sessionMiddleware)
+
+io.use((socket,next)=>{
+  const userId=socket.request.session?.passport?.user;
+  if(!userId){
+    return next(new Error("unAuthorized"));
+  }
+  socket.userId=userId;
+
+next();
+})
 
 chessMoveHandler(io);
+matchRoomHandler(io);
 
 app.use("/signup",authRoute);
 

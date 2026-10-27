@@ -10,7 +10,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { AuthProvider } from './context/AuthContext.jsx'
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  // <StrictMode>
     <BrowserRouter>
     <ThemeProvider theme={theme}>
     <CssBaseline />
@@ -20,5 +20,5 @@ createRoot(document.getElementById('root')).render(
     <ToastContainer/>
     </ThemeProvider>
     </BrowserRouter>
-  </StrictMode>,
+  // </StrictMode>,
 )

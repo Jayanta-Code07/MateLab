@@ -31,11 +31,12 @@ import SignUpButton from './SignUpButton'
 import LogginButton from './LogginButton'
 import LoggOutButton from './LogOutButton'
 import { useAuth } from '../context/AuthContext'
+import { handlePlayOnlineBtn } from '../Hooks/BtnHandler' 
 
 
 const drawerWidth = 200
 
-export default function Sidebar() {
+export default function Sidebar({AppInfo}) {
 
     let { user, isAuthenticated } = useAuth();
 
@@ -54,7 +55,8 @@ export default function Sidebar() {
             menues: [
                 {
                     Name: "Play Online",
-                    icon: PlayOnlineIcon
+                    icon: PlayOnlineIcon,
+                    func: handlePlayOnlineBtn,
                 },
                 {
                     Name: "Play with Bot",
@@ -210,7 +212,7 @@ export default function Sidebar() {
             <List>
                 {
                     SideBarContants.map((content, index) => (
-                        <SidebarItem key={index} content={content} />
+                        <SidebarItem key={index} content={content} AppInfo={AppInfo} />
                     ))
                 }
             </List>

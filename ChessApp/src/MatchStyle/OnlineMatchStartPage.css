@@ -1,0 +1,40 @@
+
+
+.Player-name-pic{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 20rem;
+}
+
+.Player-name{
+    width: 10rem;
+    overflow: hidden;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: "Cinzel", serif !important;
+}
+
+.Player-details{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.match-details-key{
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.match-details-value{
+    color: rgba(255, 255, 255, 0.692);
+}
+
+.Match-start-btn{
+    color: white !important;
+    font-size: 1.1rem !important;
+    font-weight: bold !important;
+    font-family: "Cinzel", serif !important;
+    margin-top: 10px !important;
+}
