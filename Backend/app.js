@@ -5,6 +5,7 @@ import { Server } from "socket.io";
 import { chessMoveHandler } from "./socket/chessMoveHandler.js";
 import { matchRoomHandler } from "./socket/matchRoomHandler.js";
 import authRoute from "./router/Authentication.js"
+import profileRouter from "./router/Profile.js"
 import cors from "cors";
 import pool from "./db.js";
 import dotenv from "dotenv";
@@ -13,6 +14,7 @@ import session from "express-session";
 import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import User from "./models/user.js"
+import User_Profile from "./models/profile.js";
 
 const app = express()
 const server = createServer(app);
@@ -32,6 +34,7 @@ app.use(cors({
 
 await pool.query('select 1');
 await User.createTable();
+await User_Profile.createTable();
 
 app.use(express.json());
 
@@ -111,6 +114,7 @@ chessMoveHandler(io);
 matchRoomHandler(io);
 
 app.use("/signup",authRoute);
+app.use("/profile",profileRouter);
 
 
 

@@ -23,9 +23,9 @@ import { toast } from "react-toastify"
 import { useNavigate } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
 
-export default function LogginForm({ logginFormOpen, setLogginFormOpen }) {
+export default function LogginForm({ logginFormOpen, setLogginFormOpen, AppInfo }) {
     const navigate=useNavigate();
-    const { setIsAuthenticated }=useAuth();
+    const { setIsAuthenticated, setUser }=useAuth();
 
     const BrandContent =
     {
@@ -66,6 +66,7 @@ export default function LogginForm({ logginFormOpen, setLogginFormOpen }) {
 
     const handleSubmitSignUpForm=async(event)=>{
         event.preventDefault();
+        AppInfo.setBlockApp(true);
         setLogginFormOpen(false);
 
         const response= await fetch("http://localhost:8080/signup/login",{
@@ -85,9 +86,11 @@ export default function LogginForm({ logginFormOpen, setLogginFormOpen }) {
                 password: "",
             })
             setIsAuthenticated(true);
+            setUser(result.user);
         }else{
             toast.error(result.message)
         }
+        AppInfo.setBlockApp(false);
         navigate("/");
     }
 

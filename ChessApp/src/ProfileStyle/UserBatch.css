@@ -1,0 +1,138 @@
+
+
+
+.progress-details {
+    /* background-color: #282828;
+    border: 1px solid #3D3D3D; */
+    border-radius: 10px;
+    width: 150px;
+    height: 11rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 7px;
+    font-family: Arial, sans-serif;
+}
+
+.problem-solve-box {
+    background-color: #323232;
+    border: 1px solid #424242;
+    border-radius: 7px;
+    height: 3rem;
+    width: 7rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 3px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #BDBDBD;
+}
+
+.problem-solve-box:nth-child(1) div:first-child {
+    color: #00B8A3;
+    font-weight: 600;
+}
+
+.problem-solve-box:nth-child(2) div:first-child {
+    color: #FFC01E;
+    font-weight: 600;
+}
+
+.problem-solve-box:nth-child(3) div:first-child {
+    color: #EF4743;
+    font-weight: 600;
+}
+
+.problem-solve-box div:last-child {
+    color: #BDBDBD;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.badge-slider {
+    width: 320px;
+    height: 11rem;
+    box-sizing: border-box;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+
+    background: #1C1C1C;
+    border: 1px solid #383838;
+    border-radius: 12px;
+
+    padding: 8px 10px;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.badge-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.badge-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    height: 100%;
+}
+
+.bedge-box:hover {
+    background: linear-gradient(145deg, #303030, #242424);
+    transform: translateY(-3px);
+}
+
+
+
+.bedge-box {
+    width: 150px;
+    min-width: 150px;
+    height: 10.5rem;
+
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.bedge-box:hover {
+    background: linear-gradient(145deg, #32302A, #25231F);
+    transform: translateY(-3px);
+}
+
+.Bedge {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.4));
+    transition: transform 0.25s ease;
+    border-radius: 10px;
+}
+
+.bedge-box:hover .Bedge {
+    transform: scale(1.08);
+}
+
+.bedge-name {
+    color: #E5C16A;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.3px;
+    padding: 0 5px;
+}

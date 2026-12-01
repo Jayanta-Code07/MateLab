@@ -29,12 +29,13 @@ export function AuthProvider({ children }) {
 
     useEffect(() => {
         refreshUser();
-    }, [isAuthenticated])
+    }, [])
 
     return (
         <AuthContext.Provider
             value={{
                 user,
+                setUser,
                 loading,
                 isAuthenticated,
                 setIsAuthenticated,

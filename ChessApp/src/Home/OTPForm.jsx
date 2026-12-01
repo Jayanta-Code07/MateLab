@@ -16,7 +16,7 @@ import { useAuth } from "../context/AuthContext"
 
 export default function OTPForm({ openOTPForm, setOpenOTPForm, reqEmail }) {
 
-    const { setIsAuthenticated }= useAuth();
+    const { setIsAuthenticated, setUser }= useAuth();
 
     let [otp, setOtp] = useState("");
 
@@ -51,6 +51,7 @@ export default function OTPForm({ openOTPForm, setOpenOTPForm, reqEmail }) {
                 toast.success(result.message);
                 setOpenOTPForm(false);
                 setIsAuthenticated(true);
+                setUser(result.user);
             }else{
                 toast.error(result.message);
             }

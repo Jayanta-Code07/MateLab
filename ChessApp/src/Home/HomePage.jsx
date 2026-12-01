@@ -2,7 +2,6 @@
 import Sidebar from "./Sidebar"
 import Box from "@mui/material/Box"
 import Body from "./Body"
-import { Dialog } from "@mui/material"
 
 export default function HomePage({AppInfo}){
     return (
@@ -11,7 +10,6 @@ export default function HomePage({AppInfo}){
                 <Sidebar AppInfo={AppInfo} />
                 <Body />
             </Box>
-            <Dialog open={AppInfo.blockApp} />
         </>
     )
 }

@@ -4,7 +4,7 @@
 import Dialog from "@mui/material/Dialog";
 import { DialogTitle, Box, DialogContent, DialogContentText, Button } from "@mui/material";
 import BrandIcon from "../assets/HomeAssets/knightBrandIcon.svg";
-import defaultPic from "../assets/DefaultAssets/defaultUserProfilePic.avif";
+import defaultPic from "../assets/DefaultAssets/defaultUserProfilePic.gif";
 import "../MatchStyle/OnlineMatchStartPage.css"
 import { handleStartGameBtn } from "../Hooks/BtnHandler";
 import { useEffect, useState } from "react";

@@ -19,7 +19,7 @@ import "../HomeStyle/SignUpForm.css"
 import { useState } from "react"
 import { toast } from "react-toastify"
 
-export default function SignUpForm({ signUpFromOpen, setSignUpFormOpen, setOpenOTPForm, setReqEmail }) {
+export default function SignUpForm({ signUpFromOpen, setSignUpFormOpen, setOpenOTPForm, setReqEmail, AppInfo }) {
 
     
 
@@ -78,6 +78,7 @@ export default function SignUpForm({ signUpFromOpen, setSignUpFormOpen, setOpenO
 
     const handleSubmitSignUpForm=async(event)=>{
         event.preventDefault();
+        AppInfo.setBlockApp(true);
         setSignUpFormOpen(false);
         if(userDetails.password!=userDetails.confirmPassword){
             toast.error("Password Missmatch");
@@ -93,6 +94,7 @@ export default function SignUpForm({ signUpFromOpen, setSignUpFormOpen, setOpenO
         })
 
         const result= await response.json();
+        AppInfo.setBlockApp(false);
         if(response.ok){
             toast.success(result.message);
             setOpenOTPForm(true);

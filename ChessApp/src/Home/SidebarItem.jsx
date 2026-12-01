@@ -28,9 +28,8 @@ export default function SidebarItem({ content, AppInfo }) {
     const anchorRef = useRef(null);
     const closeTimer = useRef(null);
     let { isAuthenticated, user }=useAuth();
-    console.log(user);
-    console.log(isAuthenticated);
     const [startGamePageOpen, setStartGamePageOpen]=useState(false);
+    const [player, setPlayer]=useState(null);
 
     const clearCloseTimer = () => {
         if (closeTimer.current !== undefined) {
@@ -120,7 +119,7 @@ export default function SidebarItem({ content, AppInfo }) {
                                         content.menues.map((menu, index) => (
                                             <MenuItem onClick={()=>{
                                                 handleClose();
-                                                if(menu.func)menu.func(isAuthenticated, setStartGamePageOpen);
+                                                if(menu.func)menu.func(isAuthenticated, user, setStartGamePageOpen, setPlayer);
                                             }} key={index} style={{
                                                 margin: "0 7px 0 15px",
                                                 padding: "10px 30px 10px 30px",
@@ -147,7 +146,7 @@ export default function SidebarItem({ content, AppInfo }) {
                 )}
             </Popper>
         </div >
-        <OnlineMatchStartPage startGamePageOpen={startGamePageOpen} setStartGamePageOpen={setStartGamePageOpen} player={user} AppInfo={AppInfo} />
+        <OnlineMatchStartPage startGamePageOpen={startGamePageOpen} setStartGamePageOpen={setStartGamePageOpen} player={player} AppInfo={AppInfo} />
         </>
     )
 }

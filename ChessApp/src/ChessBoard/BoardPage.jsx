@@ -9,8 +9,7 @@ import "../ChessBoardStyle/BoardPage.css";
 import Divider from "@mui/material/Divider";
 import { useParams } from "react-router-dom";
 import { useEffect } from "react";
-import defaultPic from "../assets/DefaultAssets/defaultUserProfilePic.avif"
-import { Dialog } from "@mui/material";
+import defaultPic from "../assets/DefaultAssets/defaultUserProfilePic.gif"
 
 
 export default function BoardPage({ AppInfo }) {
@@ -99,7 +98,6 @@ export default function BoardPage({ AppInfo }) {
                 </Box>
             </Box>
         </Box>
-        <Dialog open={AppInfo.blockApp} />
         </>
     )
 }
