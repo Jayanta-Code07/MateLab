@@ -18,13 +18,12 @@ export function AuthProvider({ children }) {
         const result = await response.json();
 
         if (!response.ok) {
-            toast.error(result.message)
             setUser(null);
+            setLoading(false);
             return;
         }
         setUser(result.user);
         setIsAuthenticated(result.isAuthenticated);
-        toast.success(result.message);
         setLoading(false);
     }
 
@@ -36,6 +35,7 @@ export function AuthProvider({ children }) {
         <AuthContext.Provider
             value={{
                 user,
+                setUser,
                 loading,
                 isAuthenticated,
                 setIsAuthenticated,

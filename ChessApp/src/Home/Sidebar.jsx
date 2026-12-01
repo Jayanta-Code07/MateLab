@@ -4,6 +4,7 @@ import Box from '@mui/material/Box'
 import Drawer from '@mui/material/Drawer'
 import List from '@mui/material/List'
 import BrandName from '../BrandName/BrandName'
+import ProfileBtn from './ProfileBtn'
 import "../HomeStyle/Sidebar.css"
 import BrandIcon from "../assets/HomeAssets/knightBrandIcon.svg"
 import PlayIcon from "../assets/HomeAssets/play-white-sidebar.gif"
@@ -31,11 +32,11 @@ import SignUpButton from './SignUpButton'
 import LogginButton from './LogginButton'
 import LoggOutButton from './LogOutButton'
 import { useAuth } from '../context/AuthContext'
-
+import { handlePlayOnlineBtn } from '../Hooks/BtnHandler' 
 
 const drawerWidth = 200
 
-export default function Sidebar() {
+export default function Sidebar({AppInfo}) {
 
     let { user, isAuthenticated } = useAuth();
 
@@ -54,7 +55,8 @@ export default function Sidebar() {
             menues: [
                 {
                     Name: "Play Online",
-                    icon: PlayOnlineIcon
+                    icon: PlayOnlineIcon,
+                    func: handlePlayOnlineBtn,
                 },
                 {
                     Name: "Play with Bot",
@@ -210,16 +212,20 @@ export default function Sidebar() {
             <List>
                 {
                     SideBarContants.map((content, index) => (
-                        <SidebarItem key={index} content={content} />
+                        <SidebarItem key={index} content={content} AppInfo={AppInfo} />
                     ))
                 }
             </List>
             <Box sx={{ mt: "auto" }} >
                 {
-                    (isAuthenticated) ? <LoggOutButton /> : (
+                    (isAuthenticated) ? 
+                    <>
+                        <ProfileBtn/>
+                        <LoggOutButton />
+                    </> : (
                         <>
-                            <SignUpButton />
-                            <LogginButton />
+                            <SignUpButton AppInfo={AppInfo} />
+                            <LogginButton AppInfo={AppInfo} />
                         </>
                     )
 

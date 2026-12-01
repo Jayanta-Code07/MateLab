@@ -8,6 +8,7 @@ import nodemailer from "nodemailer";
 import bcrypt from "bcrypt";
 import passport from "passport";
 import User from "../models/user.js"
+import User_Profile from "../models/profile.js";
 
 const redis = new Redis(process.env.REDIS_URL || "redis://localhost:6379");
 
@@ -101,6 +102,8 @@ router.post("/verifyotp", async (req, res, next) => {
 
   const new_user = await User.insert(user.username, user.email, user.password_hashed);
 
+  await User_Profile.InsertNew(new_user.user_id, 'India');
+
   await new Promise((resolve, reject) => {
     req.logIn(new_user, (err) => {
       if (err) {
@@ -109,9 +112,23 @@ router.post("/verifyotp", async (req, res, next) => {
       resolve();
     })
   })
+
+  await new Promise((resolve, reject) => {
+    req.session.save((err) => {
+      if (err) return reject(err);
+      resolve();
+    })
+  })
+
   return res.status(201).json({
     success: true,
-    message: "Congratulations! Your account created..."
+    message: "Congratulations! Your account created...",
+    user: {
+      user_id: req.user.user_id,
+      username: req.user.username,
+      email: req.user.email
+    },
+    isAuthenticated: true,
   })
 })
 
@@ -166,6 +183,7 @@ router.get("/user-auth", (req, res) => {
       message: "your are not authenticated..."
     })
   }
+  console.log("user", req.user);
   return res.status(200).json({
     success: true,
     user: {
@@ -178,49 +196,63 @@ router.get("/user-auth", (req, res) => {
   })
 })
 
-router.post("/login",async(req,res)=>{
-  let { username, password }=req.body;
-  const user=await User.findByUsername(username);
-  if(!user)return res.status(404).json({
+router.post("/login", async (req, res) => {
+  let { username, password } = req.body;
+  const user = await User.findByUsername(username);
+  if (!user) return res.status(404).json({
     success: false,
     message: "Sorry, Username is not Found..."
   })
-  const isValid=await bcrypt.compare(password,user.password);
-  if(!isValid)return res.status(401).json({
-        success: false,
-        message: "Wrong password...",
-      });
-  await new Promise((resolve,reject)=>{
-    req.logIn(user,(err)=>{
-      if(err)return reject(err);
-      resolve();
+  const isValid = await bcrypt.compare(password, user.password);
+  if (!isValid) return res.status(401).json({
+    success: false,
+    message: "Wrong password...",
+  });
+  // await new Promise((resolve,reject)=>{
+  //   req.logIn(user,(err)=>{
+  //     if(err)return reject(err);
+  //     resolve();
+  //   })
+  // })
+  req.logIn(user, (err) => {
+    if (err) return next(err);
+    req.session.save((err) => {
+      if (err) return next(err);
+      console.log("Login session ID:", req.sessionID);
+      console.log("Passport session:", req.session.passport);
+      return res.status(200).json({
+        success: true,
+        message: `Welcome Back ${req.user.username}`,
+        user: {
+          user_id: req.user.user_id,
+          username: req.user.username,
+          email: req.user.email
+        },
+        isAuthenticated: true,
+      })
     })
-  })
-  return res.status(200).json({
-    success: true,
-    message: `Welcome Back ${req.user.username}`
   })
 })
 
 router.get("/logout", (req, res, next) => {
-    req.logout((err) => {
-        if (err) {
-            return next(err);
-        }
+  req.logout((err) => {
+    if (err) {
+      return next(err);
+    }
 
-        req.session.destroy((err) => {
-            if (err) {
-                return next(err);
-            }
+    req.session.destroy((err) => {
+      if (err) {
+        return next(err);
+      }
 
-            res.clearCookie("connect.sid");
+      res.clearCookie("connect.sid");
 
-            return res.status(200).json({
-                success: true,
-                message: "Logged out successfully"
-            });
-        });
+      return res.status(200).json({
+        success: true,
+        message: "Logged out successfully"
+      });
     });
+  });
 });
 
 export default router;

@@ -1,0 +1,42 @@
+
+
+.GraphBox{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.GraphBox .recharts-wrapper,
+.GraphBox .recharts-surface,
+.GraphBox .recharts-layer,
+.GraphBox svg,
+.GraphBox svg:focus,
+.GraphBox *:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.GraphInfo{
+    width: 100%;
+    margin-bottom: 10px;
+    align-items: flex-start;
+    height: 50px;
+    display: flex;
+    gap: 20px
+}
+
+.Rating-Box{
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    display: inline;
+}
+
+.GraphFooter{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}

@@ -16,8 +16,10 @@ import ListItemButton from '@mui/material/ListItemButton'
 import ListItemIcon from '@mui/material/ListItemIcon'
 import ListItemText from '@mui/material/ListItemText'
 import "../HomeStyle/SidebarItem.css"
+import { useAuth } from '../context/AuthContext'
+import OnlineMatchStartPage from '../Match/OnlineMatchStartPage'
 
-export default function SidebarItem({ content }) {
+export default function SidebarItem({ content, AppInfo }) {
     const id = React.useId()
     const buttonId = `${id}-button`
     const menuId = `${id}-menu`
@@ -25,6 +27,9 @@ export default function SidebarItem({ content }) {
     const [hovered, setHovered] = useState(false);
     const anchorRef = useRef(null);
     const closeTimer = useRef(null);
+    let { isAuthenticated, user }=useAuth();
+    const [startGamePageOpen, setStartGamePageOpen]=useState(false);
+    const [player, setPlayer]=useState(null);
 
     const clearCloseTimer = () => {
         if (closeTimer.current !== undefined) {
@@ -60,6 +65,7 @@ export default function SidebarItem({ content }) {
     useEffect(() => () => clearCloseTimer(), [])
 
     return (
+        <>
         <div>
             <ListItem disablePadding className="SidebarItem">
                 <ListItemButton className="SidebarItemButton"
@@ -111,7 +117,10 @@ export default function SidebarItem({ content }) {
                                 >
                                     {
                                         content.menues.map((menu, index) => (
-                                            <MenuItem onClick={handleClose} key={index} style={{
+                                            <MenuItem onClick={()=>{
+                                                handleClose();
+                                                if(menu.func)menu.func(isAuthenticated, user, setStartGamePageOpen, setPlayer);
+                                            }} key={index} style={{
                                                 margin: "0 7px 0 15px",
                                                 padding: "10px 30px 10px 30px",
                                                 borderRadius: "10px"
@@ -137,5 +146,7 @@ export default function SidebarItem({ content }) {
                 )}
             </Popper>
         </div >
+        <OnlineMatchStartPage startGamePageOpen={startGamePageOpen} setStartGamePageOpen={setStartGamePageOpen} player={player} AppInfo={AppInfo} />
+        </>
     )
 }

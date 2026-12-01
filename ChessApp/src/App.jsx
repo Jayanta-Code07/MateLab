@@ -4,11 +4,14 @@ import './App.css'
 import HomePage from './Home/HomePage'
 import { Routes,Route } from "react-router-dom"
 import BoardPage from './ChessBoard/BoardPage'
+import ProfilePage from './Profile/ProfilePage'
 import { connectws } from './Hooks/ws'
+import BlockApp from './BlockApp'
 import { useRef } from 'react'
 import { useEffect } from 'react'
 import { useState } from 'react'
 import "animate.css"
+import { useAuth } from './context/AuthContext'
 
 function App() {
 
@@ -16,6 +19,9 @@ function App() {
   let [ attackDetails, setAttackDetails ]=useState(null);
   let [mate, setMate]=useState([]);
   let [moveValidate, setMoveValidate]=useState([]);
+  const [currBoardState, setCurrBoardState]=useState([]);
+  const [blockApp, setBlockApp]=useState(false);
+  const {loading}=useAuth();
 
   const AppInfo={
     socket,
@@ -23,7 +29,16 @@ function App() {
     setAttackDetails,
     mate,
     moveValidate,
+    currBoardState,
+    setCurrBoardState,
+    blockApp,
+    setBlockApp,
   }
+
+  useEffect(()=>{
+    if(loading)setBlockApp(true);
+    else setBlockApp(false);
+  },[loading]);
 
 
   useEffect(()=>{
@@ -43,13 +58,19 @@ function App() {
       setMoveValidate(isValid);
     })
 
+    // socket.current.on("set-board-representation",({prevBoardState, moveCount})=>{
+    //   console.log(prevBoardState);
+    //   setCurrBoardState(prevBoardState);
+    // })
+
   },[])
 
   return (
     <>
     <Routes>
-      <Route path='/' element={ <HomePage /> } />
-      <Route path='/:id/play' element={ <BoardPage AppInfo={AppInfo} /> } />
+      <Route path='/' element={ <><HomePage AppInfo={AppInfo} /><BlockApp AppInfo={AppInfo} /></> } />
+      <Route path='/:id/play' element={ <><BoardPage AppInfo={AppInfo} /><BlockApp AppInfo={AppInfo} /></> } />
+      <Route path='/profile' element={ <ProfilePage /> } />
     </Routes>
     </>
   )

@@ -4,7 +4,7 @@ import pool from "../db.js";
 const User = {
     async createTable() {
         const query = `
-        create table if not exists users(
+        create table if not exists Users(
         user_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
         username varchar(50) unique not null,
         email varchar(255) unique not null,
@@ -16,9 +16,9 @@ const User = {
     },
     async insert(username, email, password) {
         const query = `
-        insert into users(username, email, password)
+        insert into Users(username, email, password)
         values ($1, $2, $3)
-        returning user_id, username, email, created_at
+        returning user_id, username, email, created_at;
         `;
 
         const result = await pool.query(query, [username, email, password]);
@@ -27,7 +27,7 @@ const User = {
 
     async findByEmail(email) {
         const query = `
-            select * from users
+            select * from Users
             where email=$1
         `;
         const result = await pool.query(query, [email]);
@@ -36,7 +36,7 @@ const User = {
 
     async findByUsername(username) {
         const query = `
-        select * from users
+        select * from Users
         where username=$1
         `;
 
@@ -47,7 +47,7 @@ const User = {
     async findById(userId) {
     const query = `
       SELECT user_id, username, email, created_at
-      FROM users
+      FROM Users
       WHERE user_id = $1;
     `;
 

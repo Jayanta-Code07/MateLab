@@ -23,11 +23,11 @@ import { useParams } from "react-router-dom";
 
 export default function Board({ AppInfo }) {
 
-    const { id }=useParams();
+    const { id } = useParams();
 
     let [sourcePos, setSourcePos] = useState([]);
     let [destPos, setDestPos] = useState([]);
-    let [initialBoard, setInitialBoard]=useState([
+    let [initialBoard, setInitialBoard] = useState([
         [bR, bN, bB, bQ, bK, bB, bN, bR],
         [bP, bP, bP, bP, bP, bP, bP, bP],
         [null, null, null, null, null, null, null, null],
@@ -37,7 +37,7 @@ export default function Board({ AppInfo }) {
         [wP, wP, wP, wP, wP, wP, wP, wP],
         [wR, wN, wB, wQ, wK, wB, wN, wR]
     ]);
-    let [initialBoardStr, setInitialBoardStr]=useState([
+    let [initialBoardStr, setInitialBoardStr] = useState([
         ["bR", "bN", "bB", "bQ", "bK", "bB", "bN", "bR"],
         ["bP", "bP", "bP", "bP", "bP", "bP", "bP", "bP"],
         ["", "", "", "", "", "", "", ""],
@@ -47,7 +47,24 @@ export default function Board({ AppInfo }) {
         ["wP", "wP", "wP", "wP", "wP", "wP", "wP", "wP"],
         ["wR", "wN", "wB", "wQ", "wK", "wB", "wN", "wR"]
     ]);
-    let [turn, setTurn]=useState("white");
+    let [turn, setTurn] = useState("white");
+    const pieceMap = new Map([
+        ["bR", bR],
+        ["bN", bN],
+        ["bB", bB],
+        ["bQ", bQ],
+        ["bK", bK],
+        ["bP", bP],
+
+        ["wR", wR],
+        ["wN", wN],
+        ["wB", wB],
+        ["wQ", wQ],
+        ["wK", wK],
+        ["wP", wP],
+
+        ["", null]
+    ]);
 
 
     const board = [];
@@ -60,32 +77,32 @@ export default function Board({ AppInfo }) {
         const square = file[col] + rank[row];
 
         const isAttack =
-                destPos.some(
-                    ([r, c]) => r === row && c === col
-                );
+            destPos.some(
+                ([r, c]) => r === row && c === col
+            );
 
-        if(isAttack  && (!(turn==="white" && initialBoardStr[row][col][0]==="w") && !(turn==="black" && initialBoardStr[row][col][0]==="b"))){
-            if(!AppInfo.socket.current)return;
+        if (isAttack && (!(turn === "white" && initialBoardStr[row][col][0] === "w") && !(turn === "black" && initialBoardStr[row][col][0] === "b"))) {
+            if (!AppInfo.socket.current) return;
 
-            AppInfo.socket.current.emit("move-validation", ({ piece: initialBoardStr[sourcePos[0]][sourcePos[1]][1], side: initialBoardStr[sourcePos[0]][sourcePos[1]][0], source: `${file[sourcePos[1]]}${rank[sourcePos[0]]}`, dest: square, currBoard: initialBoardStr }))
+            AppInfo.socket.current.emit("move-validation", ({ matchId: id, piece: initialBoardStr[sourcePos[0]][sourcePos[1]][1], side: initialBoardStr[sourcePos[0]][sourcePos[1]][0], source: `${file[sourcePos[1]]}${rank[sourcePos[0]]}`, dest: square, currBoard: initialBoardStr }))
 
-            setInitialBoard(prevBoard=>{
-                let newBoard=prevBoard.map((row)=>[...row]);
+            setInitialBoard(prevBoard => {
+                let newBoard = prevBoard.map((row) => [...row]);
 
-                newBoard[row][col]=newBoard[sourcePos[0]][sourcePos[1]];
-                newBoard[sourcePos[0]][sourcePos[1]]=null;
+                newBoard[row][col] = newBoard[sourcePos[0]][sourcePos[1]];
+                newBoard[sourcePos[0]][sourcePos[1]] = null;
                 return newBoard;
             })
 
-            setInitialBoardStr(prevBoard=>{
-                let newBoard=prevBoard.map((row)=>[...row]);
+            setInitialBoardStr(prevBoard => {
+                let newBoard = prevBoard.map((row) => [...row]);
 
-                newBoard[row][col]=newBoard[sourcePos[0]][sourcePos[1]];
-                newBoard[sourcePos[0]][sourcePos[1]]="";
+                newBoard[row][col] = newBoard[sourcePos[0]][sourcePos[1]];
+                newBoard[sourcePos[0]][sourcePos[1]] = "";
                 return newBoard;
             })
 
-            if(turn==="white")setTurn("black");
+            if (turn === "white") setTurn("black");
             else setTurn("white");
 
             setSourcePos([]);
@@ -94,10 +111,10 @@ export default function Board({ AppInfo }) {
 
         }
 
-        if(turn==="white" && initialBoardStr[row][col][0]==="b")return;
-        if(turn==="black" && initialBoardStr[row][col][0]==="w")return;
+        if (turn === "white" && initialBoardStr[row][col][0] === "b") return;
+        if (turn === "black" && initialBoardStr[row][col][0] === "w") return;
 
-        if(initialBoardStr[row][col]==="")return;
+        if (initialBoardStr[row][col] === "") return;
 
 
         if (initialBoardStr[row][col] === "wP") {
@@ -106,23 +123,23 @@ export default function Board({ AppInfo }) {
         if (initialBoardStr[row][col] === "bP") {
             AppInfo.socket.current.emit("attacks", ({ color: "black", square: square, piece: "P", currBoard: initialBoardStr }))
         }
-        if(initialBoardStr[row][col][1]==="N"){
-            AppInfo.socket.current.emit("attacks", ({ color: initialBoardStr[row][col][0]==="w" ? "white" : "black", square: square, piece: "N", currBoard: initialBoardStr }));
+        if (initialBoardStr[row][col][1] === "N") {
+            AppInfo.socket.current.emit("attacks", ({ color: initialBoardStr[row][col][0] === "w" ? "white" : "black", square: square, piece: "N", currBoard: initialBoardStr }));
         }
-        if(initialBoardStr[row][col][1]==="K"){
-            AppInfo.socket.current.emit("attacks", ({ color: initialBoardStr[row][col][0]==="w" ? "white" : "black", square: square, piece: "K", currBoard: initialBoardStr }));
+        if (initialBoardStr[row][col][1] === "K") {
+            AppInfo.socket.current.emit("attacks", ({ color: initialBoardStr[row][col][0] === "w" ? "white" : "black", square: square, piece: "K", currBoard: initialBoardStr }));
         }
-        if(initialBoardStr[row][col][1]==="B"){
-            AppInfo.socket.current.emit("attacks", ({ color: initialBoardStr[row][col][0]==="w" ? "white" : "black", square: square, piece: "B", currBoard: initialBoardStr }));
+        if (initialBoardStr[row][col][1] === "B") {
+            AppInfo.socket.current.emit("attacks", ({ color: initialBoardStr[row][col][0] === "w" ? "white" : "black", square: square, piece: "B", currBoard: initialBoardStr }));
         }
-        if(initialBoardStr[row][col][1]==="R"){
-            AppInfo.socket.current.emit("attacks", ({ color: initialBoardStr[row][col][0]==="w" ? "white" : "black", square: square, piece: "R", currBoard: initialBoardStr }));
+        if (initialBoardStr[row][col][1] === "R") {
+            AppInfo.socket.current.emit("attacks", ({ color: initialBoardStr[row][col][0] === "w" ? "white" : "black", square: square, piece: "R", currBoard: initialBoardStr }));
         }
-        if(initialBoardStr[row][col][1]==="Q"){
-            AppInfo.socket.current.emit("attacks", ({ color: initialBoardStr[row][col][0]==="w" ? "white" : "black", square: square, piece: "Q", currBoard: initialBoardStr }));
+        if (initialBoardStr[row][col][1] === "Q") {
+            AppInfo.socket.current.emit("attacks", ({ color: initialBoardStr[row][col][0] === "w" ? "white" : "black", square: square, piece: "Q", currBoard: initialBoardStr }));
         }
 
-        
+
 
     }
 
@@ -150,22 +167,42 @@ export default function Board({ AppInfo }) {
 
     }, [AppInfo.attackDetails])
 
-    useEffect(()=>{
-        if(!AppInfo.socket.current)return;
-        AppInfo.socket.current?.emit("checkMate",{ side: turn, currBoard: initialBoardStr });
-    },[turn]);
+    useEffect(() => {
+        if (!AppInfo.socket.current) return;
+        AppInfo.socket.current?.emit("checkMate", { side: turn, currBoard: initialBoardStr });
+    }, [turn]);
 
-    useEffect(()=>{
+    useEffect(() => {
         console.log(AppInfo.mate);
-    },[AppInfo.mate])
+    }, [AppInfo.mate])
 
-    useEffect(()=>{
-        let cond=AppInfo.moveValidate;
+    useEffect(() => {
+        let cond = AppInfo.moveValidate;
         console.log(cond);
-        if(cond.length && cond[0]=='false'){
+        if (cond.length && cond[0] == 'false') {
             console.log("wrong move");
         }
-    },[AppInfo.moveValidate])
+    }, [AppInfo.moveValidate])
+
+    useEffect(() => {
+        const board = initialBoardStr.map((row) => row.map(piece => pieceMap.get(piece)));
+        setInitialBoard(board);
+        if (JSON.stringify(initialBoardStr) === JSON.stringify(AppInfo.currBoardState)) return;
+        AppInfo.setCurrBoardState(initialBoardStr);
+    }, [initialBoardStr])
+    useEffect(() => {
+        if (!AppInfo.currBoardState?.length) return;
+        if (JSON.stringify(initialBoardStr) === JSON.stringify(AppInfo.currBoardState)) return;
+        setInitialBoardStr(AppInfo.currBoardState);
+    }, [AppInfo.currBoardState])
+
+    useEffect(() => {
+        if (!AppInfo.socket.current) return;
+        AppInfo.socket.current.on("set-board-representation", ({ prevBoardState, moveCount }) => {
+            setInitialBoardStr(prevBoardState);
+            setTurn((moveCount & 1)? "black" : "white");
+        })
+    }, [AppInfo.socket.current])
 
     for (let row = 0; row < 8; row++) {
         for (let col = 0; col < 8; col++) {
@@ -195,7 +232,7 @@ export default function Board({ AppInfo }) {
                         <img
                             src={piece}
                             alt="Chess Piece"
-                            className={`${turn[0]===initialBoardStr[row][col][0] ?"chess-piece" : "chess-piece-deactivate"}`}
+                            className={`${turn[0] === initialBoardStr[row][col][0] ? "chess-piece" : "chess-piece-deactivate"}`}
                         />
                     }
                 </Box>
