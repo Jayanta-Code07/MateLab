@@ -1,0 +1,29 @@
+
+.RatingBox {
+    min-height: 30vh;
+    width: 90%;
+    max-width: 100%;
+    min-width: 98%;
+    align-self: flex-start;
+    margin: 15px 15px 15px 0;
+    background-color: #242421;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+    box-sizing: border-box;
+}
+
+.profile-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    min-width: 0;
+    margin-left: 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    box-sizing: border-box;
+}

@@ -4,7 +4,9 @@ import './App.css'
 import HomePage from './Home/HomePage'
 import { Routes,Route } from "react-router-dom"
 import BoardPage from './ChessBoard/BoardPage'
+import ProfilePage from './Profile/ProfilePage'
 import { connectws } from './Hooks/ws'
+import BlockApp from './BlockApp'
 import { useRef } from 'react'
 import { useEffect } from 'react'
 import { useState } from 'react'
@@ -66,8 +68,9 @@ function App() {
   return (
     <>
     <Routes>
-      <Route path='/' element={ <HomePage AppInfo={AppInfo} /> } />
-      <Route path='/:id/play' element={ <BoardPage AppInfo={AppInfo} /> } />
+      <Route path='/' element={ <><HomePage AppInfo={AppInfo} /><BlockApp AppInfo={AppInfo} /></> } />
+      <Route path='/:id/play' element={ <><BoardPage AppInfo={AppInfo} /><BlockApp AppInfo={AppInfo} /></> } />
+      <Route path='/profile' element={ <ProfilePage /> } />
     </Routes>
     </>
   )

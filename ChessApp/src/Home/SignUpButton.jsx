@@ -8,7 +8,7 @@ import SignUpForm from "./SignUpForm";
 import OTPForm from "./OTPForm"
 
 
-export default function SignUpButton(){
+export default function SignUpButton({AppInfo}){
 
     let [signUpFormOpen,setSignUpFormOpen]=useState(false);
     let [openOTPForm, setOpenOTPForm]=useState(false);
@@ -25,7 +25,7 @@ export default function SignUpButton(){
             padding: "5px"
         }} >
             <Button variant="contained" className="signup-btn" onClick={handleSignUpButton} >Sign Up</Button>
-            <SignUpForm signUpFromOpen={signUpFormOpen} setSignUpFormOpen={setSignUpFormOpen} setOpenOTPForm={setOpenOTPForm} setReqEmail={setReqEmail} />
+            <SignUpForm signUpFromOpen={signUpFormOpen} setSignUpFormOpen={setSignUpFormOpen} setOpenOTPForm={setOpenOTPForm} setReqEmail={setReqEmail} AppInfo={AppInfo} />
             <OTPForm openOTPForm={openOTPForm} setOpenOTPForm={setOpenOTPForm} reqEmail={reqEmail} />
         </Box>
     )

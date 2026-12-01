@@ -7,7 +7,7 @@ import { useAuth } from "../context/AuthContext";
 import { toast } from "react-toastify";
 
 export default function LoggOutButton(){
-    const { setIsAuthenticated }=useAuth();
+    const { setIsAuthenticated, setUser }=useAuth();
     const handleLogOutButton=async()=>{
         const response= await fetch("http://localhost:8080/signup/logout",{
             method: "GET",
@@ -16,6 +16,7 @@ export default function LoggOutButton(){
         const result= await response.json();
         toast.success(result.message);
         setIsAuthenticated(false);
+        setUser(null);
     }
     return (
         <Box sx={{
