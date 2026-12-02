@@ -30,6 +30,12 @@ export function matchRoomHandler(io) {
 
             const timeStamp = Date.now();
 
+            await redis.zremrangebyscore(
+                "matchmaking:queue",
+                0,
+                timeStamp - 120000
+            );
+
             const waitingUser = await redis.zrange(
                 "matchmaking:queue",
                 0,
@@ -85,21 +91,24 @@ export function matchRoomHandler(io) {
                     );
 
                     socket.emit("match:found", {
-                        opponentId: details.userId
+                        opponentId: details.userId,
+                        myId: String(player.user_id)
                     });
 
                     socket.to(details.socketId).emit("match:found", {
-                        opponentId: String(player.user_id)
+                        opponentId: String(player.user_id),
+                        myId: details.userId,
                     });
 
                     return;
                 }
             }
 
-            await redis.zadd("matchmaking:queue", {
-                score: timeStamp,
-                value: String(player.user_id)
-            });
+            await redis.zadd(
+                "matchmaking:queue",
+                timeStamp,
+                String(player.user_id)
+            );
 
             await redis.hset(`matchmaking:player:${player.user_id}`, {
                 userId: String(player.user_id),
@@ -111,8 +120,14 @@ export function matchRoomHandler(io) {
 
             await redis.expire(
                 `matchmaking:player:${player.user_id}`,
-                60
+                120
             );
         });
+
+        socket.on("create:room", ({ roomId }) => {
+            socket.join(roomId);
+            io.to(roomId).emit("room:joined", { roomId });
+        })
+
     })
 }
