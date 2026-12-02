@@ -24,7 +24,9 @@ export const handlePlayOnlineBtn=async(isAuthenticated, user, setStartGamePageOp
 export const handleStartGameBtn=(AppInfo, setStartGamePageOpen, setMatchMaking, player, matchDuration)=>{
     AppInfo.setBlockApp(true);
     setStartGamePageOpen(false);
+    console.log("hello");
     AppInfo.socket.current.emit("request:matchMaking", { player, matchDuration });
+    console.log("hello");
     setMatchMaking(true);
     AppInfo.setBlockApp(false);
 }

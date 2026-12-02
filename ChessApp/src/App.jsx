@@ -58,6 +58,16 @@ function App() {
       setMoveValidate(isValid);
     })
 
+    socket.current.on("match:found",({ opponentId, myId })=>{
+      const ids=[opponentId,myId];
+      const roomId=ids.sort().join('_');
+      socket.current.emit("create:room",{ roomId });
+    })
+
+    socket.current.on("room:joined",({ roomId })=>{
+      console.log("Room Joined");
+    })
+
     // socket.current.on("set-board-representation",({prevBoardState, moveCount})=>{
     //   console.log(prevBoardState);
     //   setCurrBoardState(prevBoardState);
