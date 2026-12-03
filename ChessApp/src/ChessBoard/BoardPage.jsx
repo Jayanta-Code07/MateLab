@@ -10,20 +10,24 @@ import Divider from "@mui/material/Divider";
 import { useParams } from "react-router-dom";
 import { useEffect } from "react";
 import defaultPic from "../assets/DefaultAssets/defaultUserProfilePic.gif"
+import { useAuth } from "../context/AuthContext.jsx";
 
 
 export default function BoardPage({ AppInfo }) {
 
     const Rank = [8, 7, 6, 5, 4, 3, 2, 1];
     const File = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+    const { user, isAuthenticated }=useAuth();
 
     const { id }=useParams();
     useEffect(()=>{
-        if(!AppInfo.socket.current)return;
+        if(!AppInfo.socket.current || !isAuthenticated)return;
         console.log("error");
+        const userId=user.user_id;
         AppInfo.socket.current.emit("game-status-queue",{
             matchId: id,
             currBoardState: AppInfo.currBoardState,
+            userId
         })
     },[AppInfo.socket.current])
 

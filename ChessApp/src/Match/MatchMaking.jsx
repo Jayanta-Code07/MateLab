@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 import matchSearching from "../assets/DefaultAssets/matchMaking.gif"
 
 
-export default function MatchMaking({ matchMaking, setMatchMaking, player }) {
+export default function MatchMaking({ matchMaking, setMatchMaking, player, AppInfo }) {
 
     const [timer,setTimer]=useState(0);
 
@@ -29,6 +29,11 @@ export default function MatchMaking({ matchMaking, setMatchMaking, player }) {
     {
         icon: BrandIcon,
         Name: "MateLab",
+    }
+
+    const handleMatchMakingCancel=()=>{
+        AppInfo.socket.current.emit("cancel:matchmaking",{ player });
+        setMatchMaking(false);
     }
 
     return (
@@ -80,7 +85,7 @@ export default function MatchMaking({ matchMaking, setMatchMaking, player }) {
                             padding: "5px",
                             marginTop: "5px"
                         }} >
-                            <Button variant="contained" className="signup-btn Match-start-btn">Cancel</Button>
+                            <Button variant="contained" className="signup-btn Match-start-btn" onClick={handleMatchMakingCancel} >Cancel</Button>
                         </Box>
                     </Box>
                 </DialogContent>
