@@ -141,6 +141,14 @@ export function matchRoomHandler(io) {
                 const player1=await User_Profile.findWithUserTable(myId);
                 const player2=await User_Profile.findWithUserTable(opponentId);
                 if(!player1 || !player2)return;
+                const decider=(player1.user_id+player2.user_id)%2;
+                if(decider===0){
+                    player1.side="white";
+                    player2.side="black";
+                }else{
+                    player1.side="black";
+                    player2.side="white";
+                }
                 const matchDetails={
                     player1,
                     player2,

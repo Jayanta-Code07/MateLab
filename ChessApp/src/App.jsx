@@ -23,7 +23,17 @@ function App() {
   let [ attackDetails, setAttackDetails ]=useState(null);
   let [mate, setMate]=useState([]);
   let [moveValidate, setMoveValidate]=useState([]);
-  const [currBoardState, setCurrBoardState]=useState([]);
+  const [currBoardState, setCurrBoardState]=useState([
+        ["bR", "bN", "bB", "bQ", "bK", "bB", "bN", "bR"],
+        ["bP", "bP", "bP", "bP", "bP", "bP", "bP", "bP"],
+        ["", "", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", "", ""],
+        ["wP", "wP", "wP", "wP", "wP", "wP", "wP", "wP"],
+        ["wR", "wN", "wB", "wQ", "wK", "wB", "wN", "wR"]
+    ]);
+  const [moveTurn, setMoveTurn]=useState("white");
   const [blockApp, setBlockApp]=useState(false);
   const [matchStarter, setMatchStarter]=useState(false);
   const [matchStarterEnd, setMatchStarterEnd]=useState(false);
@@ -40,15 +50,23 @@ function App() {
     setCurrBoardState,
     blockApp,
     setBlockApp,
+    moveTurn
   }
 
   useEffect(()=>{
-    if(loading)setBlockApp(true);
-    else setBlockApp(false);
+    if(loading){
+      setBlockApp(true);
+      console.log("loading is true so setting blockApp to true");
+    }
+    else {
+      setBlockApp(false);
+      console.log("loading is false so setting blockApp to false");
+    }
   },[loading]);
 
 
   useEffect(()=>{
+    if(loading)return;
     socket.current=connectws();
 
     socket.current.on("connect",()=>{
@@ -85,12 +103,17 @@ function App() {
       }, 5000);
     })
 
+    socket.current.on("move:new",({ newBoard, turn })=>{
+      setCurrBoardState(newBoard);
+      setMoveTurn(turn);
+    })
+
     // socket.current.on("set-board-representation",({prevBoardState, moveCount})=>{
     //   console.log(prevBoardState);
     //   setCurrBoardState(prevBoardState);
     // })
 
-  },[])
+  },[loading]);
 
   return (
     <>

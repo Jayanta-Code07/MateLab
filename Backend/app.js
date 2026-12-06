@@ -6,6 +6,7 @@ import { chessMoveHandler } from "./socket/chessMoveHandler.js";
 import { matchRoomHandler } from "./socket/matchRoomHandler.js";
 import authRoute from "./router/Authentication.js"
 import profileRouter from "./router/Profile.js"
+import roomRouter from "./router/room.js";
 import cors from "cors";
 import pool from "./db.js";
 import dotenv from "dotenv";
@@ -115,6 +116,7 @@ matchRoomHandler(io);
 
 app.use("/signup",authRoute);
 app.use("/profile",profileRouter);
+app.use("/room",roomRouter);
 
 
 
