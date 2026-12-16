@@ -92,7 +92,7 @@ export function chessMoveHandler(io) {
       engine.stdin.end();
     })
 
-    socket.on("move-validation", ({ matchId, piece, side, source, dest, currBoard }) => {
+    socket.on("move-validation", ({ matchId, piece, side, source, dest, currBoard, turn }) => {
 
       console.log("Move validation of " + matchId + " " + piece + " " + side + " " + source + " " + dest + " " + currBoard);
 
@@ -133,25 +133,26 @@ export function chessMoveHandler(io) {
 
         const exists = await redis.exists(matchMovesQueueKey);
 
+        let newBoard = currBoard.map(row => [...row]);
+        const sourceRow = 8 - Number(source[1]);
+        const sourceCol = source.charCodeAt(0) - 97;
+
+        const destRow = 8 - Number(dest[1]);
+        const destCol = dest.charCodeAt(0) - 97;
+        newBoard[destRow][destCol] = currBoard[sourceRow][sourceCol];
+        newBoard[sourceRow][sourceCol] = "";
+
         if (!exists) {
           const init = {
             matchId: matchId,
             move_count: 0,
-            currBoardState:currBoard,
+            currBoardState: currBoard,
           }
           await redis.rpush(matchMovesQueueKey, JSON.stringify(init));
           await redis.expire(matchMovesQueueKey, 3600);
         } else {
           const prevBoardState = await redis.lindex(matchMovesQueueKey, -1);
           const boardState = JSON.parse(prevBoardState);
-          let newBoard = currBoard.map(row => [...row]);
-          const sourceRow = 8 - Number(source[1]);
-          const sourceCol = source.charCodeAt(0) - 97;
-
-          const destRow = 8 - Number(dest[1]);
-          const destCol = dest.charCodeAt(0) - 97;
-          newBoard[destRow][destCol] = currBoard[sourceRow][sourceCol];
-          newBoard[sourceRow][sourceCol] = "";
           const move = {
             matchId: matchId,
             move_count: boardState.move_count + 1,
@@ -161,8 +162,11 @@ export function chessMoveHandler(io) {
             destination: dest,
             currBoardState: newBoard,
           }
-          await redis.rpush(matchMovesQueueKey,JSON.stringify(move));
+          await redis.rpush(matchMovesQueueKey, JSON.stringify(move));
         }
+
+        turn=(turn==="white")? "black" : "white";
+        io.to(matchId).emit("move:new", { newBoard, turn });
 
       })
 

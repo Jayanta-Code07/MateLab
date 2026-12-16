@@ -21,7 +21,8 @@ import { useEffect } from "react";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 
-export default function Board({ AppInfo }) {
+export default function Board({ AppInfo, myDetails, opponentDetails }) {
+    console.log(myDetails);
 
     const { id } = useParams();
 
@@ -47,7 +48,7 @@ export default function Board({ AppInfo }) {
         ["wP", "wP", "wP", "wP", "wP", "wP", "wP", "wP"],
         ["wR", "wN", "wB", "wQ", "wK", "wB", "wN", "wR"]
     ]);
-    let [turn, setTurn] = useState("white");
+    let [turn, setTurn] = useState(AppInfo.moveTurn);
     const pieceMap = new Map([
         ["bR", bR],
         ["bN", bN],
@@ -84,26 +85,26 @@ export default function Board({ AppInfo }) {
         if (isAttack && (!(turn === "white" && initialBoardStr[row][col][0] === "w") && !(turn === "black" && initialBoardStr[row][col][0] === "b"))) {
             if (!AppInfo.socket.current) return;
 
-            AppInfo.socket.current.emit("move-validation", ({ matchId: id, piece: initialBoardStr[sourcePos[0]][sourcePos[1]][1], side: initialBoardStr[sourcePos[0]][sourcePos[1]][0], source: `${file[sourcePos[1]]}${rank[sourcePos[0]]}`, dest: square, currBoard: initialBoardStr }))
+            AppInfo.socket.current.emit("move-validation", ({ matchId: id, piece: initialBoardStr[sourcePos[0]][sourcePos[1]][1], side: initialBoardStr[sourcePos[0]][sourcePos[1]][0], source: `${file[sourcePos[1]]}${rank[sourcePos[0]]}`, dest: square, currBoard: initialBoardStr, turn }))
 
-            setInitialBoard(prevBoard => {
-                let newBoard = prevBoard.map((row) => [...row]);
+            // setInitialBoard(prevBoard => {
+            //     let newBoard = prevBoard.map((row) => [...row]);
 
-                newBoard[row][col] = newBoard[sourcePos[0]][sourcePos[1]];
-                newBoard[sourcePos[0]][sourcePos[1]] = null;
-                return newBoard;
-            })
+            //     newBoard[row][col] = newBoard[sourcePos[0]][sourcePos[1]];
+            //     newBoard[sourcePos[0]][sourcePos[1]] = null;
+            //     return newBoard;
+            // })
 
-            setInitialBoardStr(prevBoard => {
-                let newBoard = prevBoard.map((row) => [...row]);
+            // setInitialBoardStr(prevBoard => {
+            //     let newBoard = prevBoard.map((row) => [...row]);
 
-                newBoard[row][col] = newBoard[sourcePos[0]][sourcePos[1]];
-                newBoard[sourcePos[0]][sourcePos[1]] = "";
-                return newBoard;
-            })
+            //     newBoard[row][col] = newBoard[sourcePos[0]][sourcePos[1]];
+            //     newBoard[sourcePos[0]][sourcePos[1]] = "";
+            //     return newBoard;
+            // })
 
-            if (turn === "white") setTurn("black");
-            else setTurn("white");
+            // if (turn === "white") setTurn("black");
+            // else setTurn("white");
 
             setSourcePos([]);
             setDestPos([]);
@@ -113,6 +114,9 @@ export default function Board({ AppInfo }) {
 
         if (turn === "white" && initialBoardStr[row][col][0] === "b") return;
         if (turn === "black" && initialBoardStr[row][col][0] === "w") return;
+        if(turn!==myDetails.side)return;
+        // if(turn === "white" && myDetails.side==="black")return;
+        // if(turn === "black" && myDetails.side==="white")return;
 
         if (initialBoardStr[row][col] === "") return;
 
@@ -203,6 +207,12 @@ export default function Board({ AppInfo }) {
             setTurn((moveCount & 1)? "black" : "white");
         })
     }, [AppInfo.socket.current])
+
+    useEffect(()=>{
+        console.log(turn);
+        console.log(AppInfo.moveTurn)
+        setTurn(AppInfo.moveTurn);
+    },[AppInfo.moveTurn]);
 
     for (let row = 0; row < 8; row++) {
         for (let col = 0; col < 8; col++) {

@@ -1,12 +1,17 @@
 
 import Redis from "ioredis";
+import User_Profile from "../models/profile.js";
 
 const redis = new Redis(process.env.REDIS_URL || "redis://localhost:6379");
 
 export function matchRoomHandler(io) {
     io.on("connection", (socket) => {
         console.log("In matchRoom user connected", socket.id);
-        socket.on("game-status-queue", async ({ matchId, currBoardState }) => {
+        socket.on("game-status-queue", async ({ matchId, currBoardState, userId }) => {
+            if (String(socket.userId) !== String(userId)) return;
+            const roomKey=`match:${matchId}`;
+            const check= await redis.exists(roomKey);
+            if(!check)return;
             const matchMovesQueueKey = `queue:${matchId}`;
             const exists = await redis.exists(matchMovesQueueKey);
             if (!exists) {
@@ -26,9 +31,16 @@ export function matchRoomHandler(io) {
         })
 
         socket.on("request:matchMaking", async ({ player, matchDuration }) => {
+            console.log("In match making");
             if (!player || String(socket.userId) !== String(player.user_id)) return;
 
             const timeStamp = Date.now();
+
+            await redis.zremrangebyscore(
+                "matchmaking:queue",
+                0,
+                timeStamp - 120000
+            );
 
             const waitingUser = await redis.zrange(
                 "matchmaking:queue",
@@ -73,6 +85,7 @@ export function matchRoomHandler(io) {
                         Number(details.ranking) - Number(player.ranking)
                     ) <= 100
                 ) {
+                    console.log("opponent found");
                     const removed = await redis.zrem(
                         "matchmaking:queue",
                         details.userId
@@ -85,21 +98,24 @@ export function matchRoomHandler(io) {
                     );
 
                     socket.emit("match:found", {
-                        opponentId: details.userId
+                        opponentId: details.userId,
+                        myId: String(player.user_id)
                     });
 
                     socket.to(details.socketId).emit("match:found", {
-                        opponentId: String(player.user_id)
+                        opponentId: String(player.user_id),
+                        myId: details.userId,
                     });
 
                     return;
                 }
             }
 
-            await redis.zadd("matchmaking:queue", {
-                score: timeStamp,
-                value: String(player.user_id)
-            });
+            await redis.zadd(
+                "matchmaking:queue",
+                timeStamp,
+                String(player.user_id)
+            );
 
             await redis.hset(`matchmaking:player:${player.user_id}`, {
                 userId: String(player.user_id),
@@ -111,8 +127,45 @@ export function matchRoomHandler(io) {
 
             await redis.expire(
                 `matchmaking:player:${player.user_id}`,
-                60
+                120
             );
         });
+
+        socket.on("create:room", async({ roomId, opponentId, myId }) => {
+            if (String(socket.userId) !== String(myId)) return;
+            socket.join(roomId);
+            console.log("room: joined");
+            const roomKey=`match:${roomId}`;
+            const exists=await redis.exists(roomKey);
+            if(!exists){
+                const player1=await User_Profile.findWithUserTable(myId);
+                const player2=await User_Profile.findWithUserTable(opponentId);
+                if(!player1 || !player2)return;
+                const decider=(player1.user_id+player2.user_id)%2;
+                if(decider===0){
+                    player1.side="white";
+                    player2.side="black";
+                }else{
+                    player1.side="black";
+                    player2.side="white";
+                }
+                const matchDetails={
+                    player1,
+                    player2,
+                    time: Date.now()
+                }
+                await redis.set(roomKey,JSON.stringify(matchDetails),'EX',60*60);
+            }
+            io.to(roomId).emit("room:joined", { roomId });
+        })
+
+        socket.on("cancel:matchmaking",async({ player })=>{
+            if (!player || String(socket.userId) !== String(player.user_id)) return;
+            await redis.zrem(
+                "matchmaking:queue",
+                String(player.user_id)
+            );
+        })
+
     })
 }

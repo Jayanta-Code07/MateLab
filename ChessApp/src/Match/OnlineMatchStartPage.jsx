@@ -82,7 +82,7 @@ export default function OnlineMatchStartPage({ startGamePageOpen, setStartGamePa
                     </Box>
                 </DialogContent>
             </Dialog>
-            <MatchMaking matchMaking={matchMaking} setMatchMaking={setMatchMaking} player={player} />
+            <MatchMaking matchMaking={matchMaking} setMatchMaking={setMatchMaking} player={player} AppInfo={AppInfo} />
         </>
     );
 }

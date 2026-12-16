@@ -1,0 +1,106 @@
+
+
+.overley-panel {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    display: flex;
+    overflow: hidden;
+}
+
+.panel {
+    height: 100%;
+    width: 50%;
+    background-color: black;
+    overflow: hidden;
+    position: relative;
+}
+
+.left-img {
+    height: 100%;
+    width: 200%;
+    object-fit: cover;
+    object-position: left;
+}
+
+.right-img {
+    height: 100%;
+    width: 200%;
+    object-fit: cover;
+    object-position: right;
+    position: fixed !important;
+    right: 0;
+}
+
+.left-panel{
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    animation-delay: 2s;
+}
+
+.player1{
+    height: 7rem;
+    width: 25rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+}
+
+.player1-pic{
+    height: 5rem;
+    width: 5rem;
+    border-radius: 10px;
+    display: inline;
+    border: 4px solid #FA2032;
+}
+
+.player1-name {
+    color: #77CD4C;
+    display: flex;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding: 15px;
+    width: 10rem;
+    justify-content: flex-start;
+    align-items: center;
+    font-family: "Mogra", system-ui !important;
+    font-size: 20px;
+    font-weight: 400;
+    box-sizing: border-box;
+}
+
+.player2-pic{
+    height: 5rem;
+    width: 5rem;
+    border-radius: 10px;
+    display: inline;
+    border: 4px solid #6097E0;
+}
+
+.player2-name {
+    color: #E6A85C;
+    display: flex;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding: 15px;
+    width: 10rem;
+    justify-content: flex-start;
+    align-items: center;
+    font-family: "Mogra", system-ui !important;
+    font-size: 20px;
+    font-weight: 400;
+    box-sizing: border-box;
+}
