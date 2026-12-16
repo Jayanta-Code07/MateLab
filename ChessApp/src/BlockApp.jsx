@@ -1,11 +1,14 @@
+
 import { Dialog } from "@mui/material";
+import DefaulLoader from "./assets/DefaultAssets/DefaultLoader.gif";
 
-import DefaulLoader from "./assets/DefaultAssets/DefaultLoader.gif"
+export default function BlockApp({ AppInfo }) {
 
-export default function BlockApp({AppInfo}){
+    if (!AppInfo.blockApp) return null;
+
     return (
-        <Dialog open={AppInfo.blockApp}>
+        <Dialog open={true}>
             <img src={DefaulLoader} alt="" />
         </Dialog>
-    )
+    );
 }
