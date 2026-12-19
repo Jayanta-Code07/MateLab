@@ -7,6 +7,8 @@ const User_Profile={
         const query=`
         create table if not exists Profiles(
             user_id Integer primary key,
+            image TEXT DEFAULT 'https://res.cloudinary.com/denm3r1wu/image/upload/v1797526931/MateLab/profilePic/yedb7t4cixlsatjb4kdh.png',
+            image_public_id TEXT,
             ranking Integer not null,
             playerType varChar(50) not null,
             nationality varChar(50) not null,
@@ -43,6 +45,16 @@ const User_Profile={
             where P.user_id=$1;
         `;
         const result=await pool.query(query,[user_id]);
+        return result.rows[0];
+    },
+    async UpdateImage(user_id, url, id){
+        const query=`
+            update Profiles
+            set image=$2, image_public_id=$3
+            where user_id=$1
+            returning *;
+        `;
+        const result= await pool.query(query,[user_id, url, id]);
         return result.rows[0];
     }
 

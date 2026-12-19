@@ -59,7 +59,6 @@ export function AuthProvider({ children }) {
                 loading,
                 isAuthenticated,
                 setIsAuthenticated,
-                setUser,
                 refreshUser,
             }}
         >
