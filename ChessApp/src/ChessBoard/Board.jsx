@@ -206,6 +206,11 @@ export default function Board({ AppInfo, myDetails, opponentDetails }) {
             setInitialBoardStr(prevBoardState);
             setTurn((moveCount & 1)? "black" : "white");
         })
+
+        return (()=>{
+            AppInfo.socket.current.off("set-board-representation");
+        })
+
     }, [AppInfo.socket.current])
 
     useEffect(()=>{
@@ -252,7 +257,7 @@ export default function Board({ AppInfo, myDetails, opponentDetails }) {
 
     return (
         <Box className="Board-body" >
-            {board}
+            {(myDetails?.side==="white")? board : board.reverse()}
         </Box>
     )
 }

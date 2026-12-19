@@ -113,6 +113,15 @@ function App() {
     //   setCurrBoardState(prevBoardState);
     // })
 
+    return (()=>{
+      socket.current.off("attacks");
+      socket.current.off("checkMate");
+      socket.current.off("validation");
+      socket.current.off("match:found");
+      socket.current.off("room:joined");
+      socket.current.off("move:new");
+    })
+
   },[loading]);
 
   return (
